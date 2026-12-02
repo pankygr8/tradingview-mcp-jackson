@@ -266,6 +266,11 @@ def update(cfg: dict, force: bool = False, log=print) -> None:
         daily = {s: d[d.index < today] for s, d in daily.items()}
     str_, watch = run_swing(daily, sel, cfg, t0) if sel["swing"] else (pd.DataFrame(), pd.DataFrame())
     str_ = freeze_closed(str_, SWING_TR)
+    try:                                         # monthly momentum top-20 paper portfolio
+        from . import momentum
+        momentum.update(daily, cfg, log=log)
+    except Exception as e:                      # must never break the swing tracker
+        log(f"momentum failed: {type(e).__name__}: {e}")
     itr.to_csv(INTRA_TR, index=False)
     str_.drop(columns=["exit_i"], errors="ignore").to_csv(SWING_TR, index=False)
     watch.to_csv(WATCH, index=False)
