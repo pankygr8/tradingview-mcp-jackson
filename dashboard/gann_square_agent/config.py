@@ -44,7 +44,7 @@ DEFAULTS: dict = {
     },
 
     # Alerts — same switches as the Pine "Alerts" group
-    "sq_alert": True,                # PRICE-TIME SQUARE NOW (once per square)
+    "sq_alert": False,                # PRICE-TIME SQUARE NOW (once per square)
     "watch_alert": False,            # time square due, price not on a level yet (early warning)
     "alerts_per_message": 12,
 }

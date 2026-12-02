@@ -6,6 +6,7 @@ import html
 import json
 import os
 
+import numpy as np
 import pandas as pd
 
 from . import config, intraday, live, swing
@@ -203,6 +204,47 @@ def _backtest_swing() -> str:
                       "Years +", "t", "Random R", "Avg hold (d)", "Verdict"], rows, (0, 13)))
 
 
+def _momentum() -> str:
+    from . import momentum as M
+    if not os.path.isfile(M.SUMMARY):
+        return ("<h2 id='momentum'>Momentum top 20 — monthly rotation (paper)</h2>"
+                "<p class='note'>Starts with the next run that has daily prices.</p>")
+    with open(M.SUMMARY) as f:
+        s = json.load(f)
+    hold, mt = _read(M.HOLD), _read(M.MONTHS)
+    out = ["<h2 id='momentum'>Momentum top 20 — monthly rotation (paper)</h2>",
+           "<p class='note'><b>Rule.</b> At the last close of each month, take Nifty 200 stocks above their 200-day average and rank them by "
+           "the return from 12 months ago to 1 month ago. Hold the top 20, equal weight, bought at the next open, until the next list. "
+           "Backtest 2003–2026: +12–13 % a year over equal-weighting all 200 stocks in both halves (t ≈ 3); it beat them in ~60 % of months "
+           "and still had drawdowns of 30–36 %. Costs 0.26 % per round trip on names that change.</p>",
+           f"<p class='sub'>Tracking since the list of {html.escape(str(s['start']))} · current list made {html.escape(str(s.get('list_made')))} "
+           f"close, {'bought at the open on ' + html.escape(str(s.get('entry'))) if s.get('entry') != 'next open' else 'buy at the next open'}</p>"]
+    if "portfolio_pct_total" in s:
+        out.append(_table(["Since start", "Top 20", "All 200, equal weight", "Nifty 50"],
+                          [f"<tr><td class='l'>{s['months']} month(s)</td><td class='{_c(s['portfolio_pct_total'])}'>{_f(s['portfolio_pct_total'], 1, True)}%</td>"
+                           f"<td class='{_c(s['equal_weight_pct_total'])}'>{_f(s['equal_weight_pct_total'], 1, True)}%</td>"
+                           f"<td class='{_c(s['nifty_pct_total'])}'>{_f(s['nifty_pct_total'], 1, True)}%</td></tr>"], left=(0,)))
+    if not hold.empty:
+        rows = []
+        for r in hold.itertuples():
+            ret = getattr(r, "ret_pct", np.nan)
+            chip = " <span class='chip rec'>new</span>" if bool(getattr(r, "new", False)) else ""
+            rows.append(f"<tr><td>{int(r.rank)}</td><td class='l'><b>{_sym(r.sym)}</b>{chip}</td>"
+                        f"<td>{_f(r.mom_12_1, 1, True)}%</td><td>{_f(r.above_200dma_pct, 1, True)}%</td>"
+                        f"<td>{_f(getattr(r, 'entry_px', np.nan))}</td><td>{_f(getattr(r, 'last', r.close))}</td>"
+                        f"<td class='{_c(ret)}'>{_f(ret, 1, True)}%</td></tr>")
+        out.append("<h3>Current list</h3>" + _table(["#", "Stock", "12-1 month return", "Above 200-DMA", "Entry", "Last", "Since entry"], rows, left=(1,)))
+        if s.get("dropped"):
+            out.append(f"<p class='note'>Dropped out at this rebalance (sell): {', '.join(_sym(x) for x in s['dropped'])}</p>")
+    if not mt.empty:
+        rows = [f"<tr><td class='l'>{html.escape(str(r.list_made))}</td><td>{html.escape(str(r.entry))} → {html.escape(str(r.until))}"
+                f"{' (open)' if r.status == 'open' else ''}</td><td class='{_c(r.portfolio_pct)}'>{_f(r.portfolio_pct, 1, True)}%</td>"
+                f"<td class='{_c(r.equal_weight_pct)}'>{_f(r.equal_weight_pct, 1, True)}%</td><td class='{_c(r.nifty_pct)}'>{_f(r.nifty_pct, 1, True)}%</td>"
+                f"<td>{int(r.changed)}</td></tr>" for r in mt.iloc[::-1].itertuples()]
+        out.append("<h3>Month by month</h3>" + _table(["List made", "Held", "Top 20", "All 200", "Nifty 50", "Names changed"], rows, left=(0, 1)))
+    return "\n".join(out)
+
+
 def render(cfg: dict | None = None, log=print) -> str:
     sel = live.load_selection(cfg)
     now = live.now_ist()
@@ -216,12 +258,13 @@ def render(cfg: dict | None = None, log=print) -> str:
 {NAV}
 <h1>Nifty 200 screener — intraday and swing</h1>
 <p class="sub">Updated {now:%d %b %Y %H:%M} IST{since} · signals and paper trades only, no orders are sent</p>
-<p class="jump"><a href="#intraday">Intraday ↓</a><a href="#swing">Swing ↓</a></p>
+<p class="jump"><a href="#momentum">Momentum top 20 ↓</a><a href="#intraday">Intraday ↓</a><a href="#swing">Swing ↓</a></p>
 <p class="note"><b>How to read it.</b> <b>R</b> = profit per trade in units of the amount risked (entry − stop). <b>Exp R</b> = average R per trade
 after costs. <b>Random R</b> = what the same stops and targets earn with random entry times — a setup only has an edge if it beats this.
 <b>Robust edge</b> = profitable in both halves of the test, at least 30 trades, t ≥ 2.5 (computed on per-day / per-week averages, so
 fifty stocks moving together on one day count once), and at least 0.10R better than random entries.
 *Qty = shares for a ₹{(cfg or config.load())['risk_per_trade_inr']:,} risk between entry and stop.</p>
+{_momentum()}
 {_intraday(sel, now)}
 {_swing(sel)}
 <p class="note" style="margin-top:28px">Caveat: the stock list is today's Nifty 200, so the 10-year swing test includes survivorship bias
