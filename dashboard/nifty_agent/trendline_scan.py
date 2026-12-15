@@ -55,8 +55,37 @@ def _in_session(now) -> bool:
     return now.weekday() < 5 and 9 * 60 + 15 <= now.hour * 60 + now.minute <= 16 * 60
 
 
+INDICES = ["^NSEI", "^NSEBANK"]     # Nifty 50 and Bank Nifty, kept in the caches for index tests
+
+
+def _index_hourly(now, fetch, log):
+    """1-hour index bars: two years the first time, then the last 5 days on each fetching run."""
+    cached = data._load("h1_index", intraday=True)
+    if not cached:
+        log("trendlines: fetching 2 years of 1-hour index bars")
+        data.intraday(INDICES, "60m", "730d", "h1_index", keep_days=800, log=log)
+    elif fetch:
+        data.intraday(INDICES, "60m", "5d", "h1_index", keep_days=800, log=log)
+
+
 def _bars(syms, now, force, log):
+    try:
+        _index_hourly(now, force or _in_session(now), log)
+    except Exception as e:                     # index data must never stop the scan
+        log(f"trendlines: index bars failed: {type(e).__name__}: {e}")
+    syms = list(syms) + INDICES
     cached = data._load("m15", intraday=True)
+    try:
+        if any(i not in cached for i in INDICES):         # first time: 60 days of index 15-min bars
+            log("trendlines: fetching 60 days of 15-minute index bars")
+            fresh = data.download(INDICES, log=log, period="60d", interval="15m")
+            for s_, d_ in fresh.items():
+                d_ = d_.copy()
+                d_.index = (d_.index.tz_localize("UTC") if d_.index.tz is None else d_.index).tz_convert(IST)
+                cached[s_] = d_
+            data._save("m15", cached)
+    except Exception as e:
+        log(f"trendlines: index 15-min backfill failed: {type(e).__name__}: {e}")
     last = max((d.index.max() for d in cached.values() if len(d)), default=None)
     if last is None or (now - last) > pd.Timedelta(days=5):
         log("trendlines: fetching 60 days of 15-minute bars")
