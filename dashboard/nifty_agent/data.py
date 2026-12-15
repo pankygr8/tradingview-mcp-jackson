@@ -99,6 +99,7 @@ def _naive_dates(d: pd.DataFrame) -> pd.DataFrame:
         idx = idx.tz_convert(IST).tz_localize(None)
     d = d.copy()
     d.index = pd.DatetimeIndex(idx).normalize()
+    d = d[d.index.dayofweek < 5]                      # weekend specials (Muhurat) are not regular daily bars
     return d[~d.index.duplicated(keep="last")]
 
 

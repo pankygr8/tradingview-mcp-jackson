@@ -131,8 +131,10 @@ def tuning(tr: pd.DataFrame, min_trades: int = 30, min_bin: int = 10) -> pd.Data
             continue
         base_win = (g["R"] > 0).mean() * 100
         base_r = g["R"].mean()
-        feats = ["score", "side", "signal_hour"] + [c for c in g.columns if c.startswith("f_")
-                                                    and c[2:] not in SKIP_FEATURES]
+        # daily scanners always fire at 16:00 live but not in replay -> hour only marks live vs replay
+        intraday = (g["horizon"] == "intraday").all() if "horizon" in g else False
+        feats = ["score", "side"] + (["signal_hour"] if intraday else []) + \
+                [c for c in g.columns if c.startswith("f_") and c[2:] not in SKIP_FEATURES]
         for f in feats:
             col = g[f]
             if col.notna().mean() < 0.7:

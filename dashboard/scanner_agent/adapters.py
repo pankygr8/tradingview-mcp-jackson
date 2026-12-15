@@ -144,6 +144,10 @@ class SwingAdapter:
             for r in payload.get(b, []) or []:
                 if not r.get("entry") or not r.get("stop"):
                     continue
+                # Live 21 Oct-11 Dec 2026: tradeable shorts 91 trades -0.24R (tradeable_time 70, -0.31R)
+                # vs longs +0.64R (51) / +0.42R (35); replay shorts -0.11R (66) vs longs +0.21R (126). Review 2026-12-12 #1.
+                if b in ("tradeable", "tradeable_time") and r.get("direction") == "short":
+                    continue
                 ts = r.get("time_stop") or {}
                 recs.append(_rec(
                     ctx, self.name, b, r, r.get("direction", "long"), "daily", r.get("close"),
