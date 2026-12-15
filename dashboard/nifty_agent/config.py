@@ -48,6 +48,8 @@ DEFAULTS: dict = {
     # Intraday tracking switched off 22 Oct 2026: no intraday setup made money after costs
     # (backtest still runs and stays on the page for reference). Set true to re-enable.
     "intraday_enabled": False,
+    # Invisible Trendlines RR2 scan on 15-min bars (forward paper record, page section, no alerts)
+    "trendlines_enabled": True,
     "risk_per_trade_inr": 1000,                # used only to show a suggested quantity in alerts
     "live_max_candidates": 4,                  # strategies tracked live per section
 }

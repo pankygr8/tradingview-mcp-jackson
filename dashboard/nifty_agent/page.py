@@ -245,6 +245,84 @@ def _momentum() -> str:
     return "\n".join(out)
 
 
+def _trendlines() -> str:
+    from . import trendline_scan as T
+    head = "<h2 id='trendlines'>Invisible Trendlines RR2 — 15-minute scan (paper)</h2>"
+    if not os.path.isfile(T.STATUS):
+        return head + "<p class='note'>Starts with the next run during market hours.</p>"
+    with open(T.STATUS) as f:
+        st = json.load(f)
+    tr, sn = _read(T.TRADES), _read(T.SNAP)
+    out = [head,
+           "<p class='note'><b>What runs.</b> A Python port of <i>risk-reward_trendlines_gann_RR2.pine</i> with its default NSE settings "
+           "(15-min structure and confirmation candles, 1-hour bias, timing lines, swing-trendline channel, swing angles, momentum box + trap, "
+           "Gann time &amp; price). The plan is built when the 09:15 bar closes, then every closed 15-min candle is checked as the script does live. "
+           "<b>Paper rules:</b> fill at the next bar's open, the script's stop and target, entries 09:30–15:00, everything squared off at 15:15, "
+           "costs 0.10 % round trip. R is capped at −3 / +6 in averages. <b>Random twin</b> = the same stock, side, stop and target distance "
+           "entered at a random 15-min bar; a setup filters well only if it beats its twins over 100+ trades.<br>"
+           "<b>History check (60 sessions, 27 Jul – 21 Oct 2026, all 200 stocks):</b> bounce signals −0.32R/trade (2,469 trades, twins −0.31R), "
+           "counter-trend bounces −0.32R (331, twins −0.35R), channel breaks −0.17R (1,719, twins −0.21R); about 0R before costs. "
+           "The momentum box almost never forms on stocks (a 4-hour range is a median 4.3 × the 15-min ATR; the rule needs ≤ 1.5).</p>",
+           f"<p class='sub'>Tracking since {_t(st['start'], '%d %b %Y')} · last candle {_t(st.get('last_bar'), '%d %b %H:%M')} · "
+           f"{st.get('stocks', 0)} stocks scanned · updated {_t(st.get('updated'), '%d %b %H:%M')} IST</p>"]
+    if not tr.empty:
+        tr["signal_ts"] = pd.to_datetime(tr["signal_ts"], utc=True).dt.tz_convert(IST)
+        cl = tr[(tr["status"] == "closed") & tr["R"].notna()].copy()
+        if not cl.empty:
+            cl["Rw"], cl["rw"] = cl["R"].clip(-3, 6), cl["random_R"].clip(-3, 6)
+            wk = cl[cl["signal_ts"] >= live.now_ist() - pd.Timedelta(days=7)]
+            rows = []
+            for name, g in [("All", cl)] + list(cl.groupby("engine")):
+                w = wk if name == "All" else wk[wk["engine"] == name]
+                edge = g["Rw"].mean() - g["rw"].mean()
+                rows.append(f"<tr><td class='l'>{html.escape(str(name))}</td><td>{len(g)}</td><td>{(g['R'] > 0).mean() * 100:.0f}%</td>"
+                            f"<td class='{_c(g['Rw'].mean())}'>{_f(g['Rw'].mean(), 2, True)}</td><td>{_f(g['rw'].mean(), 2, True)}</td>"
+                            f"<td class='{_c(edge)}'>{_f(edge, 2, True)}</td><td class='{_c(g['Rw'].sum())}'>{_f(g['Rw'].sum(), 1, True)}</td>"
+                            f"<td>{len(w)}</td><td class='{_c(w['Rw'].mean())}'>{_f(w['Rw'].mean() if len(w) else np.nan, 2, True)}</td></tr>")
+            out.append("<h3>Paper record since start</h3>" + _table(
+                ["Engine", "Trades", "Win %", "Avg R", "Random twin R", "Edge", "Total R", "Last 7 days", "Avg R (7 d)"], rows, (0,)))
+        today = tr[tr["signal_ts"].dt.date == live.now_ist().date()]
+        if today.empty and not tr.empty:
+            today = tr[tr["signal_ts"].dt.date == tr["signal_ts"].dt.date.max()]
+        if not today.empty:
+            day = today["signal_ts"].dt.date.max()
+            rows = [f"<tr><td>{_t(x.signal_ts, '%H:%M')}</td><td class='l'><b>{_sym(x.sym)}</b></td><td class='l'>{html.escape(str(x.engine))}</td>"
+                    f"<td class='l {'pos' if x.side == 'long' else 'neg'}'>{x.side}</td><td>{_f(x.fill)}</td><td>{_f(x.stop)}</td><td>{_f(x.target)}</td>"
+                    f"<td>{_f(x.rr, 1)}</td><td class='l'>{html.escape(str(x.outcome))}</td><td class='{_c(x.R)}'>{_f(x.R, 2, True)}</td>"
+                    f"<td class='l' style='white-space:normal;min-width:260px'>{html.escape(str(x.why))}</td></tr>"
+                    for x in today.sort_values("signal_ts", ascending=False).itertuples()]
+            out.append(f"<details open><summary>Signals on {day:%d %b} ({len(today)}) ▸</summary>"
+                       + _table(["Signal", "Stock", "Engine", "Side", "Fill", "Stop", "Target", "R:R", "Result", "R", "Why"], rows, (1, 2, 3, 8, 10)) + "</details>")
+    if not sn.empty:
+        sn = sn.copy()
+        bias = {1: "BUY ON DIP", -1: "SELL ON RISE", 0: "RANGE"}
+        aligned = ((sn["action"] == "BUY ZONE") & (sn["bias"] >= 0)) | ((sn["action"] == "SELL ZONE") & (sn["bias"] <= 0))
+        sig = sn["signal"].notna() & (sn["signal"].astype(str) != "") if "signal" in sn else False
+        pick = sn[aligned | sn["coiled"].astype(bool) | sig].copy()
+        pick["o"] = np.where(sig[pick.index] if not isinstance(sig, bool) else False, 0, np.where(aligned.loc[pick.index], 1, 2))
+        def row(x):
+            oco = f"sell &lt; {_f(x.oco_sell)} / buy &gt; {_f(x.oco_buy)}" if bool(x.coiled) else ""
+            return (f"<tr><td class='l'><b>{_sym(x.sym)}</b></td><td class='l'>{bias.get(int(x.bias), '–')}</td><td class='l'>{html.escape(str(x.trend))}</td>"
+                    f"<td class='l'><b>{html.escape(str(x.action))}</b></td><td>{_f(x.close)}</td><td>{_f(x.support)}</td><td>{_f(x.resistance)}</td>"
+                    f"<td class='l'>{oco}</td><td class='l' style='white-space:normal;min-width:240px'>{html.escape(str(x.gann))}</td></tr>")
+        head_ = ["Stock", "1h bias", "Trend", "Action", "Close", "Support", "Resistance", "Coiled box (OCO)", "Gann time"]
+        out.append(f"<h3>Potential stocks at {_t(st.get('last_bar'), '%d %b %H:%M')} — signal on the last candle, in a buy / sell zone that agrees with the 1h bias, or coiled ({len(pick)})</h3>"
+                   + _table(head_, [row(x) for x in pick.sort_values(["o", "sym"]).itertuples()], (0, 1, 2, 3, 7, 8)))
+        cnt = sn["action"].value_counts()
+        out.append("<p class='note'>All stocks by panel action: " + " · ".join(f"{html.escape(k)} {v}" for k, v in cnt.items())
+                   + f". Gann square now (information only, the script uses it for an alert): {int(sn['gann_square'].astype(bool).sum())} stocks.</p>")
+        out.append("<details><summary>Full scan, all stocks ▸</summary>"
+                   + _table(head_, [row(x) for x in sn.sort_values("sym").itertuples()], (0, 1, 2, 3, 7, 8)) + "</details>")
+    if not tr.empty:
+        cl = tr[tr["status"] == "closed"].sort_values("signal_ts", ascending=False).head(100)
+        rows = [f"<tr><td>{_t(x.signal_ts, '%d %b %H:%M')}</td><td class='l'>{_sym(x.sym)}</td><td class='l'>{html.escape(str(x.engine))}</td>"
+                f"<td class='l'>{x.side}</td><td>{_f(x.fill)}</td><td>{_f(x.exit)}</td><td class='l'>{html.escape(str(x.outcome))}</td>"
+                f"<td class='{_c(x.R)}'>{_f(x.R, 2, True)}</td><td>{_f(x.random_R, 2, True)}</td></tr>" for x in cl.itertuples()]
+        out.append("<details><summary>Closed paper trades (latest 100) ▸</summary>"
+                   + _table(["Signal", "Stock", "Engine", "Side", "Fill", "Exit", "Result", "R", "Random twin R"], rows, (1, 2, 3, 6)) + "</details>")
+    return "\n".join(out)
+
+
 def render(cfg: dict | None = None, log=print) -> str:
     sel = live.load_selection(cfg)
     now = live.now_ist()
@@ -258,12 +336,13 @@ def render(cfg: dict | None = None, log=print) -> str:
 {NAV}
 <h1>Nifty 200 screener — intraday and swing</h1>
 <p class="sub">Updated {now:%d %b %Y %H:%M} IST{since} · signals and paper trades only, no orders are sent</p>
-<p class="jump"><a href="#momentum">Momentum top 20 ↓</a><a href="#intraday">Intraday ↓</a><a href="#swing">Swing ↓</a></p>
+<p class="jump"><a href="#trendlines">Trendlines scan ↓</a><a href="#momentum">Momentum top 20 ↓</a><a href="#intraday">Intraday ↓</a><a href="#swing">Swing ↓</a></p>
 <p class="note"><b>How to read it.</b> <b>R</b> = profit per trade in units of the amount risked (entry − stop). <b>Exp R</b> = average R per trade
 after costs. <b>Random R</b> = what the same stops and targets earn with random entry times — a setup only has an edge if it beats this.
 <b>Robust edge</b> = profitable in both halves of the test, at least 30 trades, t ≥ 2.5 (computed on per-day / per-week averages, so
 fifty stocks moving together on one day count once), and at least 0.10R better than random entries.
 *Qty = shares for a ₹{(cfg or config.load())['risk_per_trade_inr']:,} risk between entry and stop.</p>
+{_trendlines()}
 {_momentum()}
 {_intraday(sel, now)}
 {_swing(sel)}

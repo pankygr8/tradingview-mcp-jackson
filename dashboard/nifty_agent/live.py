@@ -271,6 +271,11 @@ def update(cfg: dict, force: bool = False, log=print) -> None:
         momentum.update(daily, cfg, log=log)
     except Exception as e:                      # must never break the swing tracker
         log(f"momentum failed: {type(e).__name__}: {e}")
+    try:                                         # Invisible Trendlines RR2 scan (15-min, forward paper record)
+        from . import trendline_scan
+        trendline_scan.update(cfg, force=force, log=log)
+    except Exception as e:                      # must never break the swing tracker
+        log(f"trendlines failed: {type(e).__name__}: {e}")
     itr.to_csv(INTRA_TR, index=False)
     str_.drop(columns=["exit_i"], errors="ignore").to_csv(SWING_TR, index=False)
     watch.to_csv(WATCH, index=False)
