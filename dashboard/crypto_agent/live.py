@@ -122,6 +122,14 @@ def _swing_live() -> str:
         return f"<p class='note'>Swing tracker unavailable: {html.escape(str(e))}</p>"
 
 
+def _momentum() -> str:
+    try:
+        from . import momentum_live
+        return momentum_live.section()
+    except Exception as e:
+        return f"<p class='note'>Momentum tracker unavailable: {html.escape(str(e))}</p>"
+
+
 def render(cfg: dict | None = None, log=print) -> str:
     cfg = cfg or config.load()
     prices = {}
@@ -139,6 +147,7 @@ def render(cfg: dict | None = None, log=print) -> str:
 signals only, no orders sent</p>
 <div class="kpis">{kp}</div>
 {_swing_live()}
+{_momentum()}
 {_swing_section()}
 </main></body></html>"""
     path = os.path.join(config.REPORT_DIR, "crypto.html")

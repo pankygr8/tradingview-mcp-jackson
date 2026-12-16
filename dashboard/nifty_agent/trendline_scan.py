@@ -55,14 +55,16 @@ def _in_session(now) -> bool:
     return now.weekday() < 5 and 9 * 60 + 15 <= now.hour * 60 + now.minute <= 16 * 60
 
 
-INDICES = ["^NSEI", "^NSEBANK"]     # Nifty 50 and Bank Nifty, kept in the caches for index tests
+# Nifty 50, Bank Nifty, WTI crude and natural gas futures: kept in the caches for index / commodity tests
+INDICES = ["^NSEI", "^NSEBANK", "CL=F", "NG=F"]
 
 
 def _index_hourly(now, fetch, log):
     """1-hour index bars: two years the first time, then the last 5 days on each fetching run."""
     cached = data._load("h1_index", intraday=True)
-    if not cached:
-        log("trendlines: fetching 2 years of 1-hour index bars")
+    missing = [s for s in INDICES if s not in cached]
+    if missing:
+        log(f"trendlines: fetching 2 years of 1-hour bars for {missing}")
         data.intraday(INDICES, "60m", "730d", "h1_index", keep_days=800, log=log)
     elif fetch:
         data.intraday(INDICES, "60m", "5d", "h1_index", keep_days=800, log=log)
