@@ -48,6 +48,11 @@ def main():
                 tr.to_csv(os.path.join(config.REPORT_DIR, "swing_trades.csv.gz"), index=False, compression="gzip")
             print(res.head(25).to_string())
         swing_live.update(frames, cfg)
+        try:                                   # RR7 momentum box paper record (no alerts)
+            from . import momentum_live
+            momentum_live.update(frames, cfg)
+        except Exception as e:
+            print(f"momentum paper failed: {type(e).__name__}: {e}")
     live.render(cfg)
 
 
