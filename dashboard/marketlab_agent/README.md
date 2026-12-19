@@ -8,6 +8,7 @@ Two new pages on the dashboard site, in the same style as the Nifty 200 page:
 | F&O stocks | `https://pankygr8.github.io/tradingview-mcp-jackson/fno/` |
 
 Each page shows:
+- **Paper record**: forward-only log from the first run. Every buy-list signal (market filter on) is logged the day it fires and followed on real daily bars with the backtest's rules: one trade per stock, at most 10 open. Its win rate and R per trade sit next to the backtest's, so after a few months you can see whether live matches the test. New buys and closed trades go to Telegram when `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` are set (the same secrets as the crypto agent).
 - **Buy list**: stocks where the system fired at the latest close (buy next open), with stop, 3R target and quantity for ₹1,000 risk
 - **Forming**: stocks tight near their 52-week high, with the trigger price, distance and the volume needed
 - **Other signals** from any of the 23 strategies that beat the universe on 10 years of data

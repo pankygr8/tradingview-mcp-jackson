@@ -64,8 +64,10 @@ def analyse(frames, cfg):
         _dump(os.path.join(d, "_working.json"), working)
         log(f"{name}: {len(syms)} stocks · system CAGR {sysd['metrics'].get('cagr')}% vs Nifty {sysd['nifty'].get('cagr')}% · "
             f"{int(best.works.sum())} of {len(best)} strategies beat the universe")
+    from . import paper
     rad = radar.scan(stocks | {"NIFTY": nifty}, nifty, cfg, sorted(rad_all["_work"]))
     last = max(d.index[-1] for d in stocks.values())
+    events = {}
     for name in ("nifty500", "fno"):
         d = os.path.join(config.REPORT_DIR, name)
         syms = set(lists[name]) & set(stocks)
@@ -80,7 +82,11 @@ def analyse(frames, cfg):
         cand = pd.read_csv(os.path.join(d, "system_trades.csv"), parse_dates=["d_in", "d_out"])
         op, rc = radar.open_and_recent(cand, cfg, last)
         _dump(os.path.join(d, "trades_live.json"), {"open": op, "recent": rc})
-        log(f"{name}: {len(r['signals'])} signals, {len(r['forming'])} forming, {len(op)} open, {len(r['other'])} other signals")
+        book, events[name] = paper.update(name, r, stocks, cfg)
+        ps = paper.summary(book)
+        log(f"{name}: {len(r['signals'])} signals, {len(r['forming'])} forming, {len(op)} open, {len(r['other'])} other signals · "
+            f"paper since {ps['start']}: {ps['closed']} closed, {ps['open']} open, {ps['pending']} pending")
+    paper.notify(events, log)
 
 
 def live(cfg):

@@ -180,3 +180,44 @@ def test_no_lookahead():
         a, b = np.asarray(st1)[:cut], np.asarray(st2)
         m = np.isfinite(a) & np.isfinite(b)
         assert np.allclose(a[m], b[m]), name
+
+
+# ── paper record ─────────────────────────────────────────────────────────────
+def _cfg():
+    return {"cost_round_trip": 0.00341, "system_slots": 2, "risk_per_trade_inr": 1000}
+
+
+def _radar(date, sigs, up=True):
+    return {"date": date, "mkt_up": up, "signals": [{"sym": s, "close": c, "stop": st, "risk_pct": 5.0, "rs63": 10.0} for s, c, st in sigs]}
+
+
+def test_paper_target_one_trade_per_stock_and_slots():
+    from marketlab_agent import paper
+    p = paper._path("t1")
+    if os.path.isfile(p):
+        os.remove(p)
+    idx = pd.bdate_range("2026-01-01", periods=6)
+    a = pd.DataFrame({"Open": [100, 101, 104, 108, 120, 125], "High": [101, 103, 106, 112, 136, 126],
+                      "Low": [99, 100, 103, 107, 118, 124], "Close": [100, 102, 105, 110, 125, 125], "Volume": 1e6}, index=idx)
+    frames = {"A": a, "B": a.copy(), "C": a.copy()}
+    d0 = idx[0].strftime("%Y-%m-%d")
+    book, ev = paper.update("t1", _radar(d0, [("A", 100, 90), ("B", 100, 90), ("C", 100, 90)]), {k: v.iloc[:1] for k, v in frames.items()}, _cfg())
+    assert [t["sym"] for t in book["trades"]] == ["A", "B"] and book["no_slot"] == 1      # 2 slots
+    d1 = idx[1].strftime("%Y-%m-%d")
+    book, ev = paper.update("t1", _radar(d1, [("A", 102, 95)]), {k: v.iloc[:2] for k, v in frames.items()}, _cfg())
+    assert sum(t["sym"] == "A" for t in book["trades"]) == 1                              # no second A while holding A
+    book, ev = paper.update("t1", _radar(idx[5].strftime("%Y-%m-%d"), []), frames, _cfg())
+    t = [x for x in book["trades"] if x["sym"] == "A"][0]
+    assert t["entry"] == 101 and t["target"] == 101 + 3 * 11 and t["status"] == "closed" and t["exit_reason"] == "target"
+    assert t["last"] == pytest.approx(134) and t["exit_date"] == idx[4].strftime("%Y-%m-%d")   # 3R hit on the high of 136
+    assert t["R"] == pytest.approx(3 - 0.00341 * 101 / 11, abs=0.01)                       # 3R minus costs
+
+
+def test_paper_gap_under_stop_is_skipped_and_market_filter_blocks():
+    from marketlab_agent import paper
+    idx = pd.bdate_range("2026-02-02", periods=3)
+    a = pd.DataFrame({"Open": [100, 85, 86], "High": [101, 87, 88], "Low": [99, 84, 85], "Close": [100, 86, 87], "Volume": 1e6}, index=idx)
+    book, _ = paper.update("t2", _radar(idx[0].strftime("%Y-%m-%d"), [("A", 100, 90)]), {"A": a.iloc[:1]}, _cfg())
+    book, ev = paper.update("t2", _radar(idx[2].strftime("%Y-%m-%d"), [("B", 87, 80)], up=False), {"A": a}, _cfg())
+    assert book["trades"][0]["status"] == "skipped"                                       # opened at 85, under the 90 stop
+    assert [t["sym"] for t in book["trades"]] == ["A"]                                     # market filter off: B not taken

@@ -12,7 +12,7 @@ import time
 
 import pandas as pd
 
-from . import config, data, universe
+from . import config, data, paper, universe
 from .strategies import EXIT_NAMES
 
 CSS = """
@@ -186,6 +186,41 @@ def _profile(prof):
     return "".join(parts)
 
 
+def _paper(name, d):
+    book = paper.load(name)
+    bt = None
+    p = os.path.join(d, "system_trades.csv")
+    if os.path.isfile(p):
+        bt = pd.read_csv(p)
+        bt["open"] = bt["open"].astype(str).str.lower().eq("true")
+        bt["mkt_up"] = bt["mkt_up"].astype(str).str.lower().eq("true")
+    s = paper.summary(book, bt)
+    if not s.get("start"):
+        return ""
+    kp = (f"<div class='kpis'><div class='kpi'><b>{s['closed']}</b><span>closed since {_e(s['start'])}</span></div>"
+          f"<div class='kpi'><b>{s['open']} + {s['pending']}</b><span>open + buy at next open</span></div>"
+          f"<div class='kpi'><b class='{_c(s.get('avgR'))}'>{_f(s.get('avgR'), 2, True)}R</b><span>avg per closed trade "
+          f"(backtest {_f(s.get('bt_avgR'), 2, True)}R)</span></div>"
+          f"<div class='kpi'><b>{_f(s.get('win'), 0)}%</b><span>win rate (backtest {_f(s.get('bt_win'), 0)}%)</span></div>"
+          f"<div class='kpi'><b class='{_c(s.get('totR'))}'>{_f(s.get('totR'), 1, True)}R</b><span>total</span></div></div>")
+    rows = []
+    order = {"pending": 0, "open": 1, "closed": 2, "skipped": 3}
+    for t in sorted(book["trades"], key=lambda x: (order.get(x["status"], 9), x.get("signal_date", "")), reverse=False)[:200]:
+        st = {"pending": "<span class='chip'>buy at next open</span>", "open": "<span class='chip rec'>open</span>",
+              "skipped": f"<span class='chip'>{_e(t.get('note', 'skipped'))}</span>"}.get(t["status"], _e(t.get("exit_reason", "closed")))
+        rows.append(f"<tr><td class='l'><b>{_e(t['sym'])}</b></td><td>{_e(t['signal_date'])}</td><td>{_e(t.get('entry_date', '–'))}</td>"
+                    f"<td>{_f(t.get('entry'))}</td><td>{_f(t['stop'])}</td><td>{_f(t.get('target'))}</td>"
+                    f"<td>{_f(t.get('last'))}</td><td>{t.get('days', '–')}</td><td class='{_c(t.get('net'))}'>{_f(t.get('net'), 2, True)}</td>"
+                    f"<td class='{_c(t.get('R'))}'>{_f(t.get('R'), 2, True)}</td><td class='l'>{st}</td></tr>")
+    return (f"<h2 id='paper'>Paper record — live since {_e(s['start'])}</h2>"
+            f"<p class='note'>Forward-only: every buy-list signal (market filter on) is logged on the day it fires and followed on the "
+            f"real daily bars with the backtest's rules — buy at the next open, stop fixed, target 3R, out after 40 days, at most 10 "
+            f"open at once (signals skipped for lack of a slot: {s['no_slot']}). Nothing here is recomputed later. "
+            f"Compare it with the backtest ({s.get('bt_n', 0):,} trades, {_f(s.get('bt_avg_net'), 2, True)}% per trade) after a few months; "
+            f"a few dozen trades are still mostly luck.</p>"
+            + kp + _table(["Stock", "Signal", "Bought", "Entry", "Stop", "Target", "Last / exit", "Days", "Net %", "R", "Status"], rows))
+
+
 def render(name: str, cfg: dict | None = None) -> str:
     cfg = cfg or config.load()
     d = os.path.join(config.REPORT_DIR, name)
@@ -231,6 +266,7 @@ def render(name: str, cfg: dict | None = None) -> str:
                   f"<td>{_f(s['risk_pct'], 1)}%</td><td class='{_c(s['rs63'])}'>{_f(s['rs63'], 1, True)}</td>"
                   f"<td>{_qty(s['close'], s['stop'], cfg['risk_per_trade_inr'])}</td></tr>" for s in rad.get("other", [])]
     other_names = sorted({s["strat"] for s in rad.get("other", [])})
+    paper_html = _paper(name, d)
     upd = f"{pd.Timestamp(src['time'], unit='s', tz='UTC').tz_convert('Asia/Kolkata'):%d %b %Y %H:%M} IST" if src.get("time") else "–"
     title = TITLES[name]
     body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -241,8 +277,10 @@ def render(name: str, cfg: dict | None = None) -> str:
 daily bars to {_e(rad.get('date', '–'))} · prices: {_e(src.get('source', 'cached prices'))} · updated {upd}</div>
 <p>{regime}</p>
 <div class="kpis">{kpis}</div>
-<div class="jump"><a href="#today">Buy list</a><a href="#forming">Forming</a><a href="#other">Other signals</a><a href="#open">Open trades</a>
+<div class="jump"><a href="#paper">Paper record</a><a href="#today">Buy list</a><a href="#forming">Forming</a><a href="#other">Other signals</a><a href="#open">Open trades</a>
 <a href="#system">System backtest</a><a href="#leader">23 strategies</a><a href="#where">Where it works</a><a href="#rules">Rules &amp; notes</a></div>
+
+{paper_html}
 
 <h2 id="today">Buy list — the system fired at the latest close</h2>
 <p class="note">Buy at the next session's open (delivery). Stop and 3R target are fixed now; sell at the target, the stop, or after 40
@@ -296,6 +334,8 @@ delisted over 10 years are missing, which flatters every result here, including 
 <li><b>Data</b>: {_e(src.get('source', 'cached prices'))}, daily bars {_e(src.get('first', ''))} to {_e(src.get('last', ''))}.
 {len(adjs)} split/bonus adjustments applied to unadjusted candles{': ' + _e(', '.join(f"{a['sym']} {a['date']} ÷{a['factor']}" for a in adjs[:30])) if adjs else ''}.
 Trades within a few days of any one-day move over 35% are skipped.</li>
+<li><b>New listings</b>: the buy list and the paper record need 260 days of history (52-week high), the backtest 400, as in
+Market Lab. Stocks listed 1–1.5 years ago can therefore signal without being in the backtest.</li>
 <li><b>Universe</b>: Nifty 500 from NSE Indices' constituent file, F&amp;O stocks from NSE's list of underlyings, refreshed every run
 (snapshot of 19 Dec 2026 used when NSE blocks the download).</li>
 <li>Rules from <a href="https://github.com/heysanjeevv/market-lab">heysanjeevv/market-lab</a> (MIT licence), ported to this site.</li>
