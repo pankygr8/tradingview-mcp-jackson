@@ -29,7 +29,7 @@ a{color:var(--acc)}a.tv{color:var(--ink);text-decoration:none;border-bottom:1px 
 input#q{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:260px;margin:6px 0}
 """
 NAV = ('<nav><a href="../index.html">Leaderboard</a><a href="../daily.html">Daily results</a>'
-       '<a href="../nifty200/index.html">Nifty 200</a><a href="index.html">Gann Square</a>'
+       '<a href="../nifty200/index.html">Nifty 200</a><a href="../nifty500/index.html">Nifty 500</a><a href="../fno/index.html">F&amp;O</a><a href="index.html">Gann Square</a>'
        '<a href="../crypto/index.html">Crypto</a></nav>')
 
 

@@ -1,0 +1,147 @@
+# Market Lab swing system for the Nifty 500 and F&O stocks (dashboard/marketlab_agent).
+#
+# Pages:   https://<user>.github.io/<repo>/nifty500/   and   /fno/
+# Results: the marketlab/ folder of the shared `agent-data` branch (published with the site).
+# Prices:  the GitHub Actions cache only — raw broker / Yahoo data is never pushed to the public branch.
+#
+# Prices come from Dhan when these repository secrets are set (Settings > Secrets and variables > Actions):
+#   DHAN_CLIENT_ID      your Dhan client ID                                  (required for Dhan)
+#   DHAN_PIN            your Dhan login PIN                                  } lets every run log in by itself
+#   DHAN_TOTP_SECRET    the text key shown under Dhan's TOTP QR code         }
+#   DHAN_ACCESS_TOKEN   optional: a token from web.dhan.co instead of PIN + TOTP (expires, so not for daily use)
+# Without them the job uses Yahoo Finance, like the Nifty 200 page.
+#
+# Times are UTC (IST = UTC + 5:30). GitHub may start scheduled runs 5-15 min late.
+name: marketlab-agent
+
+on:
+  schedule:
+    - cron: "45 11 * * 1-5"            # 17:15 IST  daily: lists, prices, 10-year backtest, scan, pages
+    - cron: "50 4-9 * * 1-5"           # 10:20-15:20 IST hourly  live: Dhan prices for the buy list and forming stocks
+                                        # (:50 keeps clear of scanner-agent's :00/:15/:30/:45 runs on the shared queue)
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "daily | live | report | backtest"
+        default: "daily"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agent-data          # shared with scanner-agent.yml and crypto-agent.yml — all write the same branch
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata
+  DATA_BRANCH: agent-data
+  STATE: dashboard/marketlab_agent/state
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick the command
+        id: cmd
+        run: |
+          if [ -n "${{ github.event.inputs.command }}" ]; then c="${{ github.event.inputs.command }}";
+          elif [ "${{ github.event.schedule }}" = "45 11 * * 1-5" ]; then c=daily; else c=live; fi
+          echo "cmd=$c" >> "$GITHUB_OUTPUT"
+          echo "command: $c"
+
+      - name: Skip live runs without Dhan
+        id: gate
+        env:
+          HAS_DHAN: ${{ secrets.DHAN_CLIENT_ID != '' }}
+        run: |
+          if [ "${{ steps.cmd.outputs.cmd }}" = "live" ] && [ "$HAS_DHAN" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "live prices need the Dhan secrets - skipping"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: dashboard/scanner_agent/requirements.txt
+
+      - name: Install dependencies
+        if: steps.gate.outputs.skip != 'true'
+        run: pip install -r dashboard/scanner_agent/requirements.txt
+
+      - name: Restore results from the data branch
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          mkdir -p "$STATE/reports"
+          if git fetch --depth 1 origin "$DATA_BRANCH" 2>/dev/null && \
+             git ls-tree -d "origin/$DATA_BRANCH" marketlab | grep -q marketlab; then
+            tmp=$(mktemp -d)
+            git archive "origin/$DATA_BRANCH" marketlab | tar -x -C "$tmp"
+            cp -r "$tmp/marketlab/." "$STATE/reports/"
+            echo "restored marketlab results"
+          fi
+
+      - name: Restore the price cache
+        if: steps.gate.outputs.skip != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: dashboard/marketlab_agent/state/data
+          key: marketlab-prices-${{ github.run_id }}
+          restore-keys: marketlab-prices-
+
+      - name: Seed prices from the Nifty 200 cache (first run only)
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          if [ ! -f "$STATE/data/daily.csv.gz" ] && git ls-tree "origin/$DATA_BRANCH" nifty200/data/daily.csv.gz 2>/dev/null | grep -q daily; then
+            mkdir -p /tmp/seed && git show "origin/$DATA_BRANCH:nifty200/data/daily.csv.gz" > /tmp/seed/daily.csv.gz
+            echo "SEED=--seed /tmp/seed/daily.csv.gz" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run Market Lab agent
+        if: steps.gate.outputs.skip != 'true'
+        working-directory: dashboard
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_PIN: ${{ secrets.DHAN_PIN }}
+          DHAN_TOTP_SECRET: ${{ secrets.DHAN_TOTP_SECRET }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m marketlab_agent ${{ steps.cmd.outputs.cmd }} $SEED
+
+      - name: Save the price cache
+        if: steps.gate.outputs.skip != 'true' && steps.cmd.outputs.cmd == 'daily'
+        uses: actions/cache/save@v4
+        with:
+          path: dashboard/marketlab_agent/state/data
+          key: marketlab-prices-${{ github.run_id }}
+
+      - name: Save results and pages to the data branch
+        if: steps.gate.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          out=$(mktemp -d)
+          git fetch --depth 1 origin "$DATA_BRANCH" 2>/dev/null || true
+          if git rev-parse -q --verify "origin/$DATA_BRANCH" >/dev/null; then
+            git archive "origin/$DATA_BRANCH" | tar -x -C "$out"
+          fi
+          rm -rf "$out/marketlab" "$out/nifty500" "$out/fno"
+          mkdir -p "$out/marketlab" "$out/nifty500" "$out/fno"
+          cp -r "$STATE/reports/." "$out/marketlab/"
+          [ -f "$STATE/reports/nifty500/index.html" ] && cp "$STATE/reports/nifty500/index.html" "$out/nifty500/index.html"
+          [ -f "$STATE/reports/fno/index.html" ] && cp "$STATE/reports/fno/index.html" "$out/fno/index.html"
+          touch "$out/.nojekyll"
+          cd "$out"
+          git init -q -b "$DATA_BRANCH"
+          git add -A
+          git -c user.name="marketlab-agent" -c user.email="actions@users.noreply.github.com" \
+              commit -qm "marketlab ${{ steps.cmd.outputs.cmd }} run ${{ github.run_number }} $(date '+%Y-%m-%d %H:%M IST')"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "$DATA_BRANCH"
+          echo "saved marketlab/, nifty500/ and fno/ to $DATA_BRANCH"
