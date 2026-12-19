@@ -1,0 +1,182 @@
+session,signal_ts,scanner,bucket,symbol,name,side,ref_price,entry,stop,tp1,tp2,entry_type,score,edge_score,verdict,hist_win%
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy,FEDERALBNK.NS,Federal Bank,long,343.0,,,,,market,-0.021,0.426,EDGE,28.1
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy,INDIANB.NS,Indian Bank,long,927.35,,,,,market,-0.038,0.426,EDGE,28.1
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy,OFSS.NS,Oracle Financial Services Software,long,9378.0,,,,,market,-0.301,0.426,EDGE,28.1
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy,IDFCFIRSTB.NS,IDFC First Bank,long,81.47,,,,,market,-0.303,0.426,EDGE,28.1
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy,ULTRACEMCO.NS,UltraTech Cement,long,12119.0,,,,,market,-0.352,0.426,EDGE,28.1
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy,ALKEM.NS,Alkem Laboratories,long,5392.5,,,,,market,-0.875,0.426,EDGE,28.1
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy,RADICO.NS,Radico Khaitan,long,4270.0,,,,,market,-0.909,0.426,EDGE,28.1
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy,CANBK.NS,Canara Bank,long,129.55,,,,,market,-0.994,0.426,EDGE,28.1
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy,BLUESTARCO.NS,Blue Star,long,1780.2,,,,,market,-0.998,0.426,EDGE,28.1
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy_confirmed,LICHSGFIN.NS,LIC Housing Finance,long,569.9,,,,,market,-0.238,0.372,EDGE,28.7
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy_confirmed,OFSS.NS,Oracle Financial Services Software,long,9378.0,,,,,market,-0.301,0.372,EDGE,28.7
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy_confirmed,ULTRACEMCO.NS,UltraTech Cement,long,12119.0,,,,,market,-0.352,0.372,EDGE,28.7
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy_confirmed,BAJFINANCE.NS,Bajaj Finance,long,1088.0,,,,,market,-0.843,0.372,EDGE,28.7
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,buy_confirmed,RADICO.NS,Radico Khaitan,long,4270.0,,,,,market,-0.909,0.372,EDGE,28.7
+2026-12-18,2026-12-18T16:01:23+05:30,fib_1d,buy,HUDCO.NS,Housing & Urban Development Corporation,long,152.17,,,,,market,50.0,0.317,EDGE,30.0
+2026-12-18,2026-12-18T10:32:39+05:30,intraday,arming,ALKEM.NS,Alkem Laboratories,long,5232.5,5244.5,5201.96,5287.22,5330.11,trigger,7.04,0.092,weak edge,20.6
+2026-12-18,2026-12-18T09:46:05+05:30,intraday,arming,INDIGO.NS,InterGlobe Aviation,short,5480.5,5477.5,5524.79,5428.64,5374.09,trigger,3.54,0.092,weak edge,20.6
+2026-12-18,2026-12-18T10:02:39+05:30,intraday,arming,TRENT.NS,Trent,short,3198.4,3191.0,3221.8,3158.3,3120.5,trigger,-4.85,0.092,weak edge,20.6
+2026-12-18,2026-12-18T10:02:39+05:30,intraday,arming,ASIANPAINT.NS,Asian Paints,long,2547.7,2548.6,2525.14,2573.71,2601.67,trigger,-5.63,0.092,weak edge,20.6
+2026-12-18,2026-12-18T16:00:57+05:30,ath,half_ath_below,IFCI.NS,IFCI,long,53.19,,,,,market,-1.04,0.081,weak edge,19.7
+2026-12-18,2026-12-18T16:00:57+05:30,ath,half_ath_below,HONAUT.NS,Honeywell Automation India,long,28880.0,,,,,market,-3.0,0.081,weak edge,19.7
+2026-12-18,2026-12-18T16:00:57+05:30,ath,half_ath_below,BLUEJET.NS,Blue Jet Healthcare,long,493.2,,,,,market,-3.66,0.081,weak edge,19.7
+2026-12-18,2026-12-18T16:00:57+05:30,ath,half_ath_below,SUPREMEIND.NS,Supreme Industries,long,3007.7,,,,,market,-4.53,0.081,weak edge,19.7
+2026-12-18,2026-12-18T16:00:57+05:30,ath,ath_90d,ASTERDM.NS,Aster DM Quality Care,long,880.0,,,,,market,0.0,0.077,weak edge,16.4
+2026-12-18,2026-12-18T16:00:57+05:30,ath,ath_90d,URBANCO.NS,Urban Company,long,206.25,,,,,market,0.0,0.077,weak edge,16.4
+2026-12-18,2026-12-18T16:00:57+05:30,ath,half_ath_above,SIGNATURE.NS,Signatureglobal (India),long,840.65,,,,,market,-2.08,0.076,weak edge,20.1
+2026-12-18,2026-12-18T16:00:57+05:30,ath,half_ath_above,GRAVITA.NS,Gravita India,long,1387.0,,,,,market,-3.65,0.076,weak edge,20.1
+2026-12-18,2026-12-18T16:00:57+05:30,ath,half_ath_above,CREDITACC.NS,CreditAccess Grameen,long,928.9,,,,,market,-4.26,0.076,weak edge,20.1
+2026-12-18,2026-12-18T16:00:57+05:30,ath,half_ath_above,VMM.NS,Vishal Mega Mart,long,82.6,,,,,market,-4.82,0.076,weak edge,20.1
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,actionable,INDUSTOWER.NS,Indus Towers,short,370.9,370.9,376.95,361.0,351.56,market,85.0,0.058,weak edge,26.9
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,actionable,DABUR.NS,Dabur India,short,386.75,386.75,396.45,380.25,370.56,market,80.0,0.058,weak edge,26.9
+2026-12-18,2026-12-18T11:17:23+05:30,momentum,actionable,MCX.NS,Multi Commodity Exchange of India,long,4146.0,4146.0,3992.1,4290.25,4422.25,market,74.5,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:17:46+05:30,momentum,actionable,JKCEMENT.NS,J.K. Cement,short,4935.0,4935.0,5042.5,4830.25,4761.0,market,74.0,0.058,weak edge,26.9
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,actionable,GODREJCP.NS,Godrej Consumer Products,short,866.15,866.15,882.2,841.0,826.56,market,70.0,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:47:27+05:30,momentum,actionable,LT.NS,Larsen & Toubro,long,4344.2,4344.2,4285.5,4389.06,4422.25,market,69.2,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:02:45+05:30,momentum,actionable,ALKEM.NS,Alkem Laboratories,long,5266.0,5266.0,5195.0,5329.0,5365.56,market,68.4,0.058,weak edge,26.9
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,actionable,IRCTC.NS,Indian Railway Catering And Tourism Corporation,short,433.6,433.6,438.95,430.56,420.25,market,67.0,0.058,weak edge,26.9
+2026-12-18,2026-12-18T12:17:40+05:30,momentum,actionable,SIEMENS.NS,Siemens,short,3778.9,3778.9,3844.3,3751.56,3690.56,market,66.2,0.058,weak edge,26.9
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,actionable,HINDPETRO.NS,Hindustan Petroleum Corporation,long,389.3,389.3,383.5,400.0,410.06,market,65.0,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:02:45+05:30,momentum,actionable,PIRAMALFIN.NS,Piramal Finance,long,1784.1,1784.1,1740.0,1827.56,1870.56,market,65.0,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:17:46+05:30,momentum,actionable,LUPIN.NS,Lupin,long,2208.8,2208.8,2190.0,2232.56,2256.25,market,65.0,0.058,weak edge,26.9
+2026-12-18,2026-12-18T11:32:58+05:30,momentum,actionable,PVRINOX.NS,PVR INOX,short,1674.2,1674.2,1748.8,1640.25,1580.06,market,62.9,0.058,weak edge,26.9
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,actionable,SUNPHARMA.NS,Sun Pharmaceutical Industries,long,2098.4,2098.4,2070.2,2116.0,2139.06,market,62.6,0.058,weak edge,26.9
+2026-12-18,2026-12-18T12:02:43+05:30,momentum,actionable,AMBUJACEM.NS,Ambuja Cements,short,340.0,340.0,346.4,333.06,324.0,market,61.7,0.058,weak edge,26.9
+2026-12-18,2026-12-18T12:17:40+05:30,momentum,actionable,ACC.NS,ACC,short,1089.9,1089.9,1113.7,1072.56,1056.25,market,61.6,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:32:48+05:30,momentum,actionable,AUROPHARMA.NS,Aurobindo Pharma,long,1930.0,1930.0,1906.2,1936.0,1958.06,market,61.1,0.058,weak edge,26.9
+2026-12-18,2026-12-18T11:32:58+05:30,momentum,actionable,DLF.NS,DLF,short,798.3,798.3,806.3,784.0,770.06,market,55.7,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:17:46+05:30,momentum,actionable,MFSL.NS,Max Financial Services,long,1433.2,1433.2,1414.1,1444.0,1463.06,market,55.1,0.058,weak edge,26.9
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,actionable,TRENT.NS,Trent,short,3166.9,3166.9,3223.0,3136.0,3108.06,market,54.9,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:32:48+05:30,momentum,actionable,SBILIFE.NS,SBI Life Insurance Company,long,1820.5,1820.5,1796.3,1849.0,1870.56,market,52.4,0.058,weak edge,26.9
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,actionable,CDSL.NS,Central Depository Services (India),short,1403.0,1403.0,1436.8,1369.0,1332.25,market,51.6,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:32:48+05:30,momentum,actionable,ATGL.NS,Adani Total Gas,short,515.4,515.4,526.0,506.25,495.06,market,48.2,0.058,weak edge,26.9
+2026-12-18,2026-12-18T10:32:48+05:30,momentum,arming,IRCTC.NS,Indian Railway Catering And Tourism Corporation,short,434.0,435.95,438.95,430.56,420.25,trigger,51.9,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:32:48+05:30,momentum,arming,NATIONALUM.NS,National Aluminium Co.,long,299.7,302.55,298.45,315.06,324.0,trigger,51.4,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:17:46+05:30,momentum,arming,MCX.NS,Multi Commodity Exchange of India,long,4076.1,4131.7,3992.1,4290.25,4422.25,trigger,51.1,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,ACC.NS,ACC,short,1100.1,1099.2,1113.7,1072.56,1056.25,trigger,50.8,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:47:27+05:30,momentum,arming,ADANIPORTS.NS,Adani Ports and Special Economic Zone,long,1838.7,1863.0,1836.4,1892.25,1936.0,trigger,49.9,0.021,weak edge,21.4
+2026-12-18,2026-12-18T13:47:54+05:30,momentum,arming,INDUSTOWER.NS,Indus Towers,short,371.85,371.35,376.95,361.0,351.56,trigger,49.9,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:47:27+05:30,momentum,arming,SHREECEM.NS,Shree Cement,long,23245.0,23385.0,23090.0,23716.0,24025.0,trigger,49.7,0.021,weak edge,21.4
+2026-12-18,2026-12-18T12:32:48+05:30,momentum,arming,UNITDSPR.NS,United Spirits,long,1416.5,1442.9,1390.5,1501.56,1560.25,trigger,49.4,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,GRANULES.NS,Granules India,long,858.15,857.6,849.55,870.25,885.06,trigger,48.7,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,OFSS.NS,Oracle Financial Services Software,long,9325.0,9488.0,9316.5,9702.25,9850.56,trigger,48.6,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:47:27+05:30,momentum,arming,TRENT.NS,Trent,long,3226.4,3223.0,3191.0,3277.56,3306.25,trigger,47.4,0.021,weak edge,21.4
+2026-12-18,2026-12-18T11:17:23+05:30,momentum,arming,HINDPETRO.NS,Hindustan Petroleum Corporation,long,391.3,387.55,383.5,400.0,410.06,trigger,46.4,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:02:45+05:30,momentum,arming,ADANIGREEN.NS,Adani Green Energy,long,1129.6,1153.5,1124.1,1190.25,1225.0,trigger,45.4,0.021,weak edge,21.4
+2026-12-18,2026-12-18T12:32:48+05:30,momentum,arming,AMBUJACEM.NS,Ambuja Cements,short,341.0,340.75,346.4,333.06,324.0,trigger,45.4,0.021,weak edge,21.4
+2026-12-18,2026-12-18T13:47:54+05:30,momentum,arming,CUMMINSIND.NS,Cummins India,long,4301.7,4292.9,4271.1,4323.06,4356.0,trigger,44.8,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:02:45+05:30,momentum,arming,ADANIENT.NS,Adani Enterprises,long,2414.0,2447.0,2399.8,2500.0,2550.25,trigger,44.5,0.021,weak edge,21.4
+2026-12-18,2026-12-18T14:45:55+05:30,momentum,arming,BIOCON.NS,Biocon,long,432.7,429.7,426.65,441.0,451.56,trigger,44.4,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,DLF.NS,DLF,short,795.3,798.55,806.3,784.0,770.06,trigger,44.0,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,ASIANPAINT.NS,Asian Paints,short,2536.9,2513.0,2548.6,2475.06,2425.56,trigger,43.7,0.021,weak edge,21.4
+2026-12-18,2026-12-18T13:15:56+05:30,momentum,arming,ABFRL.NS,Aditya Birla Fashion and Retail,long,34.75,34.6,33.88,36.0,39.06,trigger,43.6,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:32:48+05:30,momentum,arming,MFSL.NS,Max Financial Services,long,1436.3,1426.5,1414.1,1444.0,1463.06,trigger,43.2,0.021,weak edge,21.4
+2026-12-18,2026-12-18T13:15:56+05:30,momentum,arming,JINDALSTEL.NS,Jindal Steel,short,1104.4,1106.3,1114.0,1089.0,1072.56,trigger,43.2,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:02:45+05:30,momentum,arming,JKCEMENT.NS,J.K. Cement,short,4968.5,4950.0,5042.5,4830.25,4761.0,trigger,42.6,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,INDHOTEL.NS,Indian Hotels Co.,short,883.15,875.5,890.5,855.56,841.0,trigger,42.1,0.021,weak edge,21.4
+2026-12-18,2026-12-18T11:17:23+05:30,momentum,arming,GODREJCP.NS,Godrej Consumer Products,short,873.0,867.6,882.2,841.0,826.56,trigger,41.2,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,TATAPOWER.NS,Tata Power Co.,short,325.35,325.7,327.1,324.0,315.06,trigger,40.8,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,VEDL.NS,Vedanta,short,225.99,227.01,228.95,225.0,217.56,trigger,39.7,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:02:45+05:30,momentum,arming,SAIL.NS,Steel Authority of India,long,155.58,155.5,154.86,156.25,162.56,trigger,39.2,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:17:46+05:30,momentum,arming,ICICIGI.NS,ICICI Lombard General Insurance Company,short,1634.6,1633.6,1664.0,1600.0,1560.25,trigger,39.2,0.021,weak edge,21.4
+2026-12-18,2026-12-18T14:31:11+05:30,momentum,arming,ETERNAL.NS,Eternal,long,413.75,412.6,407.9,420.25,430.56,trigger,38.6,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:02:45+05:30,momentum,arming,OBEROIRLTY.NS,Oberoi Realty,short,1831.5,1829.1,1845.8,1806.25,1785.06,trigger,38.5,0.021,weak edge,21.4
+2026-12-18,2026-12-18T12:02:43+05:30,momentum,arming,AXISBANK.NS,Axis Bank,short,1423.2,1418.3,1434.8,1387.56,1369.0,trigger,38.5,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,NAUKRI.NS,Info Edge (India),short,1245.6,1242.0,1262.2,1207.56,1190.25,trigger,38.2,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,SBILIFE.NS,SBI Life Insurance Company,short,1796.1,1796.3,1820.4,1764.0,1743.06,trigger,38.0,0.021,weak edge,21.4
+2026-12-18,2026-12-18T12:02:43+05:30,momentum,arming,CROMPTON.NS,Crompton Greaves Consumer Electricals,long,212.1,212.4,209.36,217.56,225.0,trigger,36.4,0.021,weak edge,21.4
+2026-12-18,2026-12-18T09:46:09+05:30,momentum,arming,MOTHERSON.NS,Samvardhana Motherson International,short,167.13,166.75,169.6,162.56,156.25,trigger,33.9,0.021,weak edge,21.4
+2026-12-18,2026-12-18T10:47:27+05:30,momentum,arming,UPL.NS,UPL,long,509.6,514.3,509.6,529.0,540.56,trigger,33.0,0.021,weak edge,21.4
+2026-12-18,2026-12-18T11:17:23+05:30,momentum,arming,MUTHOOTFIN.NS,Muthoot Finance,short,2486.3,2465.8,2487.0,2425.56,2401.0,trigger,32.5,0.021,weak edge,21.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,ACE.NS,Action Construction Equipment,long,1380.9,1380.9,1306.9,1471.2,1557.0,market,11.68,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,UNITDSPR.NS,United Spirits,short,1435.0,1435.0,1490.5,1359.94,1296.91,market,5.67,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,NIACL.NS,The New India Assurance Company,short,143.82,143.82,150.15,133.76,129.8,market,4.69,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,CGCL.NS,Capri Global Capital,long,257.74,257.74,242.89,276.44,287.44,market,4.06,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,INDUSINDBK.NS,IndusInd Bank,long,1015.45,1015.45,952.7,1103.72,1140.95,market,3.65,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,RHIM.NS,RHI MAGNESITA INDIA,short,343.7,343.7,362.8,324.54,297.24,market,3.1,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,GICRE.NS,General Insurance Corporation of India,short,330.2,330.2,339.74,319.87,306.95,market,2.99,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,UNOMINDA.NS,UNO Minda,short,1377.0,1377.0,1433.51,1310.6,1231.72,market,-0.88,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,NTPCGREEN.NS,NTPC Green Energy,short,79.15,79.15,81.6,75.63,73.3,market,-1.92,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,INDUSTOWER.NS,Indus Towers,short,368.7,368.7,380.39,351.46,344.41,market,-2.42,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,breakouts,UTIAMC.NS,UTI Asset Management Company,short,820.7,820.7,855.62,775.11,744.02,market,-4.3,-0.017,no edge,16.9
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,LICHSGFIN.NS,LIC Housing Finance,short,569.9,582.25,585.02,567.44,567.44,trigger,14.84,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,HINDUNILVR.NS,Hindustan Unilever,long,2177.6,2177.6,2102.66,2272.0,2374.0,market,14.47,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,INDIANB.NS,Indian Bank,short,927.35,927.35,959.65,875.6,852.51,market,14.07,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,CDSL.NS,Central Depository Services (India),short,1416.3,1416.3,1481.53,1319.0,1281.54,market,13.73,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,TMCV.NS,Tata Motors,short,425.95,425.95,451.03,386.7,372.77,market,13.44,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,ETERNAL.NS,Eternal,long,410.25,382.0,393.79,393.79,413.13,trigger,12.47,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,ENRIN.NS,Siemens Energy India,long,3429.0,3464.6,3289.08,3707.74,3815.64,trigger,12.06,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,HCLTECH.NS,HCL Technologies,long,1446.1,1446.1,1351.78,1554.17,1656.24,market,11.72,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,ACE.NS,Action Construction Equipment,long,1380.9,1380.9,1306.9,1471.2,1557.0,market,11.68,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,SOLARINDS.NS,Solar Industries India,short,19990.0,19585.0,20765.0,18405.0,17225.0,trigger,11.68,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,OIL.NS,Oil India,short,431.5,431.5,431.76,423.21,423.21,market,11.41,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,ANURAS.NS,Anupam Rasayan India,long,1431.9,1438.0,1391.24,1484.76,1531.52,trigger,11.24,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,JINDALSTEL.NS,Jindal Steel,short,1099.3,1099.3,1129.28,1048.15,1021.78,market,11.15,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,SHREECEM.NS,Shree Cement,short,23410.0,23410.0,24496.39,22142.74,21237.22,market,11.0,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,GILLETTE.NS,Gillette India,long,7503.0,7503.0,7311.05,7813.44,7948.03,market,10.85,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,JSWINFRA.NS,JSW Infrastructure,short,335.15,335.15,358.02,304.35,283.6,market,10.64,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,time_cycle,TRIDENT.NS,Trident,long,26.01,26.01,22.26,30.45,33.52,market,10.46,-0.021,no edge,13.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,NAVINFLUOR.NS,Navin Fluorine International,long,12090.0,11860.0,11461.97,12258.03,12656.06,trigger,16.08,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,IGIL.NS,International Gemological Institute,short,460.6,457.0,487.26,410.95,392.89,trigger,10.44,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,TIINDIA.NS,Tube Investments of India,short,2107.0,2188.1,2221.32,2108.94,2108.94,trigger,9.96,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,KOTAKBANK.NS,Kotak Mahindra Bank,long,520.85,525.6,504.5,551.35,575.55,trigger,9.87,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,ASHOKLEY.NS,Ashok Leyland,short,146.57,147.4,153.4,138.33,134.68,trigger,9.83,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,BEL.NS,Bharat Electronics,long,419.2,429.6,418.12,442.58,459.27,trigger,9.7,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,CUMMINSIND.NS,Cummins India,short,4251.4,4158.0,4379.0,3898.15,3713.64,trigger,8.65,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,JSWENERGY.NS,JSW Energy,long,494.8,504.65,487.54,530.35,545.02,trigger,8.4,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,ADANIENSOL.NS,Adani Energy Solutions,short,1315.0,1286.3,1348.7,1213.49,1127.31,trigger,8.14,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,FORTIS.NS,Fortis Healthcare,long,909.55,917.6,868.6,990.28,1041.19,trigger,7.04,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,DIXON.NS,Dixon Technologies (India),short,12942.0,12222.0,13115.85,11328.15,10434.3,trigger,7.0,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,KAJARIACER.NS,Kajaria Ceramics,short,1122.3,1190.0,1158.94,1158.94,1127.55,trigger,6.83,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,AFCONS.NS,Afcons Infrastructure,short,193.84,216.09,218.9,210.02,210.02,trigger,6.75,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,TATASTEEL.NS,Tata Steel,long,163.04,166.3,159.5,174.31,181.96,trigger,6.7,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,coiled,TATAPOWER.NS,Tata Power Co.,short,322.95,321.25,330.8,305.63,299.49,trigger,6.68,-0.038,no edge,12.3
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,SONACOMS.NS,Sona BLW Precision Forgings,long,984.2,984.2,954.18,1041.87,1070.74,market,17.35,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,DLF.NS,DLF,long,793.0,793.0,772.74,832.35,851.88,market,15.64,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,NUVAMA.NS,Nuvama Wealth Management,short,1781.2,1781.2,1823.3,1716.1,1661.96,market,14.88,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,INDIANB.NS,Indian Bank,short,927.35,927.35,959.65,875.6,852.51,market,14.07,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,TMCV.NS,Tata Motors,short,425.95,425.95,451.03,386.7,372.77,market,13.44,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,TIINDIA.NS,Tube Investments of India,short,2107.0,2188.1,2221.32,2108.94,2108.94,trigger,9.96,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,ASHOKLEY.NS,Ashok Leyland,short,146.57,147.4,153.4,138.33,134.68,trigger,9.83,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,LTF.NS,L&T Finance,short,267.3,267.3,277.5,250.24,243.13,market,9.4,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,AFCONS.NS,Afcons Infrastructure,short,193.84,216.09,218.9,210.02,210.02,trigger,6.75,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,TATAPOWER.NS,Tata Power Co.,short,322.95,321.25,330.8,305.63,299.49,trigger,6.68,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,TEJASNET.NS,Tejas Networks,short,387.6,397.5,420.69,360.31,345.94,trigger,5.75,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,GPIL.NS,Godawari Power & Ispat,short,209.17,205.6,215.46,190.26,184.2,trigger,5.51,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable,NIACL.NS,The New India Assurance Company,short,143.82,143.82,150.15,133.76,129.8,market,4.69,-0.074,no edge,12.8
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable_time,LICHSGFIN.NS,LIC Housing Finance,short,569.9,582.25,585.02,567.44,567.44,trigger,14.84,-0.107,no edge,13.2
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable_time,INDIANB.NS,Indian Bank,short,927.35,927.35,959.65,875.6,852.51,market,14.07,-0.107,no edge,13.2
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable_time,TMCV.NS,Tata Motors,short,425.95,425.95,451.03,386.7,372.77,market,13.44,-0.107,no edge,13.2
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable_time,TIINDIA.NS,Tube Investments of India,short,2107.0,2188.1,2221.32,2108.94,2108.94,trigger,9.96,-0.107,no edge,13.2
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable_time,AFCONS.NS,Afcons Infrastructure,short,193.84,216.09,218.9,210.02,210.02,trigger,6.75,-0.107,no edge,13.2
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable_time,TEJASNET.NS,Tejas Networks,short,387.6,397.5,420.69,360.31,345.94,trigger,5.75,-0.107,no edge,13.2
+2026-12-18,2026-12-18T16:01:15+05:30,swing,tradeable_time,NIACL.NS,The New India Assurance Company,short,143.82,143.82,150.15,133.76,129.8,market,4.69,-0.107,no edge,13.2
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,SONACOMS.NS,Sona BLW Precision Forgings,long,984.2,984.2,954.18,1041.87,1070.74,market,17.35,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,DLF.NS,DLF,long,793.0,793.0,772.74,832.35,851.88,market,15.64,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,NUVAMA.NS,Nuvama Wealth Management,short,1781.2,1781.2,1823.3,1716.1,1661.96,market,14.88,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,HINDUNILVR.NS,Hindustan Unilever,long,2177.6,2177.6,2102.66,2272.0,2374.0,market,14.47,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,INDIANB.NS,Indian Bank,short,927.35,927.35,959.65,875.6,852.51,market,14.07,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,TMCV.NS,Tata Motors,short,425.95,425.95,451.03,386.7,372.77,market,13.44,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,HCLTECH.NS,HCL Technologies,long,1446.1,1446.1,1351.78,1554.17,1656.24,market,11.72,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,360ONE.NS,360 ONE WAM,long,1265.0,1265.0,1178.2,1363.51,1472.28,market,11.04,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,GILLETTE.NS,Gillette India,long,7503.0,7503.0,7311.05,7813.44,7948.03,market,10.85,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,JKCEMENT.NS,J.K. Cement,short,5027.5,5027.5,5216.3,4762.75,4633.24,market,10.68,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,JSWINFRA.NS,JSW Infrastructure,short,335.15,335.15,358.02,304.35,283.6,market,10.64,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,TRIDENT.NS,Trident,long,26.01,26.01,22.26,30.45,33.52,market,10.46,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,DELHIVERY.NS,Delhivery,long,472.7,472.7,452.38,501.46,524.6,market,10.31,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,HEROMOTOCO.NS,Hero MotoCorp,short,5338.0,5338.0,5658.57,4879.09,4605.0,market,9.56,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,BANKINDIA.NS,Bank of India,long,171.99,171.99,157.33,191.08,204.41,market,9.54,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,INDIGO.NS,InterGlobe Aviation,long,5582.0,5582.0,5384.05,5822.0,6065.53,market,9.43,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:15+05:30,swing,pullback,LTF.NS,L&T Finance,short,267.3,267.3,277.5,250.24,243.13,market,9.4,-0.118,no edge,11.4
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell,SHRIRAMFIN.NS,Shriram Finance,short,889.0,,,,,market,-0.186,-0.327,no edge,4.7
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell,BAJAJHLDNG.NS,Bajaj Holdings & Investment,short,11838.0,,,,,market,-0.517,-0.327,no edge,4.7
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell,COLPAL.NS,Colgate Palmolive (India),short,1715.0,,,,,market,-0.539,-0.327,no edge,4.7
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell,GODREJCP.NS,Godrej Consumer Products,short,889.6,,,,,market,-0.638,-0.327,no edge,4.7
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell,CGPOWER.NS,CG Power and Industrial Solutions,short,802.0,,,,,market,-0.898,-0.327,no edge,4.7
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell,SAIL.NS,Steel Authority of India,short,157.17,,,,,market,-0.963,-0.327,no edge,4.7
+2026-12-18,2026-12-18T16:01:23+05:30,fib_1d,sell,M&M.NS,Mahindra & Mahindra,short,3462.0,,,,,market,51.0,-0.351,no edge,2.2
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell_confirmed,TMCV.NS,Tata Motors,short,425.95,,,,,market,-0.408,-0.384,no edge,0.9
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell_confirmed,COLPAL.NS,Colgate Palmolive (India),short,1715.0,,,,,market,-0.539,-0.384,no edge,0.9
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell_confirmed,CGPOWER.NS,CG Power and Industrial Solutions,short,802.0,,,,,market,-0.898,-0.384,no edge,0.9
+2026-12-18,2026-12-18T16:01:27+05:30,gann_fan_1d,sell_confirmed,ASHOKLEY.NS,Ashok Leyland,short,146.57,,,,,market,-0.982,-0.384,no edge,0.9
