@@ -103,6 +103,19 @@ def _rng(sym, day):
 
 def update(cfg: dict, force: bool = False, log=print) -> None:
     if not cfg.get("trendlines_enabled", True):
+        # the scan is off; keep collecting Nifty / Bank Nifty / crude / natural gas bars for tests
+        now = _now()
+        fetch = force or _in_session(now)
+        try:
+            _index_hourly(now, fetch, log)
+            if fetch:
+                cached = data._load("m15", intraday=True)
+                stock_only = [s for s in cached if s not in INDICES]
+                fresh = data.intraday(INDICES, "15m", "5d", "m15", log=log)
+                if stock_only:
+                    log(f"trendlines: dropped 15-min stock bars ({len(stock_only)} stocks) — scan is off")
+        except Exception as e:
+            log(f"trendlines: index bars failed: {type(e).__name__}: {e}")
         return
     now = _now()
     t0 = _start()

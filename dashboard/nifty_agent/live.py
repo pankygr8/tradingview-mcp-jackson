@@ -271,7 +271,12 @@ def update(cfg: dict, force: bool = False, log=print) -> None:
         momentum.update(daily, cfg, log=log)
     except Exception as e:                      # must never break the swing tracker
         log(f"momentum failed: {type(e).__name__}: {e}")
-    try:                                         # Invisible Trendlines RR2 scan (15-min, forward paper record)
+    try:                                         # Gann angle speed of every stock (daily, closed bars)
+        from . import angle_speed
+        angle_speed.update(daily, log=log)
+    except Exception as e:
+        log(f"angle speed failed: {type(e).__name__}: {e}")
+    try:                                         # index / commodity bar collection (scan itself switched off)
         from . import trendline_scan
         trendline_scan.update(cfg, force=force, log=log)
     except Exception as e:                      # must never break the swing tracker
