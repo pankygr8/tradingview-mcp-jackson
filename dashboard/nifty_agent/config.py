@@ -44,6 +44,11 @@ DEFAULTS: dict = {
     "min_t_stat": 2.5,
     "min_edge_over_random": 0.10,              # R per trade above random entries with the same exits
 
+    # RR3 end-of-day scan (angle_scan.py): price near the swing's 50 % angle AND near the EMA, daily bars, Nifty 200 + crypto.
+    # Distances are in ATR(14) units so every stock gets a fair band. Override single keys in config.json under "angle_scan".
+    "angle_scan": {"enabled": True, "near_angle_atr": 0.75, "near_ema_atr": 1.0, "ema": 62, "zigzag_atr": 2.5,
+                   "scale_bars": 150, "crypto": True},
+
     # Live paper trading
     # Intraday tracking switched off 22 Oct 2026: no intraday setup made money after costs
     # (backtest still runs and stays on the page for reference). Set true to re-enable.
