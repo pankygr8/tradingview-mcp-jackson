@@ -225,6 +225,60 @@ def _angles() -> str:
     return "\n".join(out)
 
 
+def _anglescan() -> str:
+    from . import angle_scan as A
+    res = _read(A.RESULT)
+    if res.empty or not os.path.isfile(A.META):
+        return ("<h2 id='rr3scan'>50 % angle + EMA 62 — end-of-day scan (RR3)</h2>"
+                "<p class='note'>Starts with the next run that has daily prices (or run <code>python -m nifty_agent scan</code>).</p>")
+    with open(A.META) as f:
+        meta = json.load(f)
+    st = meta["settings"]
+    res["match"] = res["match"].astype(str).str.lower().eq("true")
+    res["sym"] = res["sym"].astype(str)
+
+    def rows_for(df):
+        out = []
+        for r in df.itertuples():
+            cls = "pos" if r.side == 1 else "neg"
+            chip = {1: "<span class='chip rec'>above both</span>", -1: "<span class='chip'>below both</span>"}.get(
+                int(r.align), "<span class='chip'>mixed</span>")
+            swing = (f"{'↑' if r.swing_dir == 1 else '↓'} {_t(r.swing_start, '%d %b')} {_f(r.swing_start_px)} → "
+                     f"{_t(r.swing_end, '%d %b')} {_f(r.swing_end_px)}")
+            out.append(
+                f"<tr><td class='l'><b>{_sym(r.sym)}</b></td><td>{_f(r.close)}</td><td class='l'>{swing}</td>"
+                f"<td>{_f(r.angle)}</td><td class='{cls}'>{_f(r.d_ang_atr, 2, True)} ATR · {_f(r.d_ang_pct, 2, True)}%</td>"
+                f"<td>{_f(r.ema)}</td><td class='{_c(r.d_ema_atr)}'>{_f(r.d_ema_atr, 2, True)} ATR · {_f(r.d_ema_pct, 2, True)}%</td>"
+                f"<td class='l {cls}' title='{'above' if r.side == 1 else 'below'} the 50 % angle'>{'bullish' if r.side == 1 else 'bearish'}</td>"
+                f"<td class='l'>{chip}</td><td>{_f(r.angle_next)}</td><td>{html.escape(str(r.asof))}</td></tr>")
+        return out
+
+    head = ["Symbol", "Close", "Last swing", "50 % angle", "Close vs angle", f"EMA {st['ema']}", f"Close vs EMA", "Side", "Vs both lines",
+            "Angle next bar", "Bar"]
+    left = (0, 2, 7, 8)
+    nse = res[res.market == "NSE"].sort_values(["match", "closeness"], ascending=[False, True])
+    cry = res[res.market == "Crypto"].sort_values("sym")
+    n_all, n_hit = len(nse), int(nse.match.sum())
+    out = [f"<h2 id='rr3scan'>50 % angle + EMA {st['ema']} — end-of-day scan (RR3)</h2>",
+           f"<p class='note'><b>Rule.</b> Daily bars. Take the last completed swing (ATR zigzag, reversal of at least {st['zigzag_atr']} × ATR) "
+           f"and draw its 50 % angle from the swing start — half the swing's angle on a chart scale locked when the swing was confirmed "
+           f"(same as the RR3 indicator). A symbol <b>matches</b> when the close is within {st['near_angle_atr']} × ATR(14) of that line "
+           f"<b>and</b> within {st['near_ema_atr']} × ATR(14) of the EMA {st['ema']}. Above the 50 % angle = bullish, below = bearish. "
+           "This is a list of charts worth opening in TradingView with RR3 — it gives no entry, stop or target.</p>",
+           f"<p class='sub'>Updated {html.escape(_t(meta['updated'], '%d %b %H:%M'))} IST · NSE bars to {html.escape(meta['asof'].get('NSE', '–'))} · "
+           f"crypto bars to {html.escape(meta['asof'].get('Crypto', '–'))} (UTC days) · matches logged so far: {meta.get('log_rows', 0)}</p>"]
+    if st.get("crypto", True):
+        out.append("<h3>Crypto</h3>" + _table(head, rows_for(cry), left))
+        if not cry.empty:
+            out.append("<p class='note'>Match: " + (", ".join(f"<b>{_sym(x)}</b>" for x in cry[cry.match].sym) or "none") + ".</p>")
+    out.append(f"<h3>NSE — Nifty 200: {n_hit} of {n_all} match</h3>")
+    out.append(_table(head, rows_for(nse[nse.match]), left))
+    rest = nse[~nse.match].head(40)
+    if not rest.empty:
+        out.append("<details><summary>Closest non-matches (40) ▸</summary>" + _table(head, rows_for(rest), left) + "</details>")
+    return "\n".join(out)
+
+
 def render(cfg: dict | None = None, log=print) -> str:
     sel = live.load_selection(cfg)
     now = live.now_ist()
@@ -238,12 +292,13 @@ def render(cfg: dict | None = None, log=print) -> str:
 {NAV}
 <h1>Nifty 200 screener</h1>
 <p class="sub">Updated {now:%d %b %Y %H:%M} IST{since} · signals and paper trades only, no orders are sent</p>
-<p class="jump"><a href="#angles">Gann angle speed ↓</a><a href="#momentum">Momentum top 20 ↓</a><a href="#swing">Swing ↓</a></p>
+<p class="jump"><a href="#rr3scan">50 % angle + EMA scan ↓</a><a href="#angles">Gann angle speed ↓</a><a href="#momentum">Momentum top 20 ↓</a><a href="#swing">Swing ↓</a></p>
 <p class="note"><b>How to read it.</b> <b>R</b> = profit per trade in units of the amount risked (entry − stop). <b>Exp R</b> = average R per trade
 after costs. <b>Random R</b> = what the same stops and targets earn with random entry times — a setup only has an edge if it beats this.
 <b>Robust edge</b> = profitable in both halves of the test, at least 30 trades, t ≥ 2.5 (computed on per-day / per-week averages, so
 fifty stocks moving together on one day count once), and at least 0.10R better than random entries.
 *Qty = shares for a ₹{(cfg or config.load())['risk_per_trade_inr']:,} risk between entry and stop.</p>
+{_anglescan()}
 {_angles()}
 {_momentum()}
 {_swing(sel)}

@@ -276,6 +276,11 @@ def update(cfg: dict, force: bool = False, log=print) -> None:
         angle_speed.update(daily, log=log)
     except Exception as e:
         log(f"angle speed failed: {type(e).__name__}: {e}")
+    try:                                         # RR3 end-of-day scan: price near the 50 % angle + EMA (Nifty 200 + crypto)
+        from . import angle_scan
+        angle_scan.update(daily, cfg, log=log)
+    except Exception as e:                      # must never break the swing tracker
+        log(f"angle scan failed: {type(e).__name__}: {e}")
     try:                                         # index / commodity bar collection (scan itself switched off)
         from . import trendline_scan
         trendline_scan.update(cfg, force=force, log=log)
