@@ -1,0 +1,45 @@
+source,horizon,scanner,bucket,label,signals,graded,primary,hit%,avg_ret%,median_ret%,avg_excess%,t_stat,avg_mfe%,avg_mae%,avg_1d%,avg_3d%,avg_5d%,avg_10d%,avg_20d%,uni_trades,uni_win%,uni_expR,uni_PF,native_trades,native_win%,native_expR,native_PF,native_fill%,native_invalid,edge_score,verdict
+live,daily,fib_1d,buy,Swing Fib Angle 1D (signal_engine.py),94,88,ret_5d,63.6,1.28,1.559,-1.153,2.73,4.08,-2.956,0.374,0.534,1.28,2.135,3.188,90,26.7,0.286,1.64,0,,,,,0,0.214,EDGE
+live,daily,gann_fan_1d,buy,Gann Fan 1D (gann_fan_engine.py),319,288,ret_5d,52.8,0.744,0.301,-0.195,2.67,3.509,-2.719,0.203,0.419,0.744,1.906,2.809,267,21.0,0.237,1.59,0,,,,,0,0.213,EDGE
+live,daily,gann_fan_1d,buy_confirmed,Gann Fan 1D (gann_fan_engine.py),163,151,ret_5d,53.6,0.866,0.543,-0.141,2.14,3.611,-2.869,0.248,0.381,0.866,2.306,3.344,137,21.2,0.224,1.56,0,,,,,0,0.184,EDGE
+live,daily,price_time,pt_reversal_confirmed,Price = Time square (pricetime.py),10,10,ret_5d,70.0,2.875,1.775,4.276,1.99,5.131,-2.986,-0.389,0.935,2.875,5.512,4.739,10,30.0,0.638,3.13,0,,,,,0,0.16,too few (10/20)
+live,daily,swing,tradeable,Swing Gann (swing_screener.py),411,346,ret_5d,58.1,0.386,0.661,0.597,1.43,3.595,-3.408,0.072,0.296,0.386,0.703,1.232,323,15.8,0.068,1.14,257,20.6,0.129,1.3,70.0,1,0.062,weak edge
+live,daily,swing,tradeable_time,Swing Gann (swing_screener.py),299,254,ret_5d,58.3,0.509,0.718,0.808,1.74,3.553,-3.384,0.113,0.161,0.509,0.618,1.646,237,16.9,0.059,1.12,189,19.6,0.06,1.13,70.8,2,0.052,weak edge
+live,daily,swing,coiled,Swing Gann (swing_screener.py),682,606,ret_5d,55.3,0.158,0.336,0.377,0.84,3.582,-3.424,0.061,0.177,0.158,-0.076,-0.156,573,14.5,0.05,1.11,280,24.3,0.081,1.2,45.6,7,0.048,weak edge
+live,daily,ath,half_ath_below,ATH / 50%-of-ATH (screener.py),234,213,ret_5d,43.2,-0.144,-0.446,-1.682,-0.43,3.842,-3.736,-0.101,-0.009,-0.144,0.329,0.084,205,18.0,0.029,1.06,0,,,,,0,0.025,weak edge
+live,daily,ath,ath_90d,ATH / 50%-of-ATH (screener.py),370,350,ret_5d,48.6,0.167,-0.135,0.141,0.69,3.478,-3.84,-0.148,-0.504,0.167,1.638,3.67,320,15.6,0.013,1.03,0,,,,,0,0.012,weak edge
+live,daily,price_time,pt_continuation,Price = Time square (pricetime.py),37,34,ret_5d,52.9,0.331,0.175,-2.219,0.44,3.472,-3.665,-0.242,0.32,0.331,-0.336,-0.614,33,15.2,0.023,1.05,0,,,,,0,0.012,weak edge
+live,daily,ath,half_ath_above,ATH / 50%-of-ATH (screener.py),250,227,ret_5d,44.9,0.129,-0.314,-1.24,0.4,3.898,-3.387,0.08,-0.086,0.129,0.484,0.438,219,17.8,-0.001,1.0,0,,,,,0,-0.001,no edge
+live,daily,swing,breakouts,Swing Gann (swing_screener.py),342,310,ret_5d,46.5,-0.394,-0.422,-0.742,-1.37,3.478,-3.806,-0.27,-0.202,-0.394,-0.239,-0.222,301,15.3,-0.015,0.97,304,23.7,0.016,1.04,100.0,6,-0.014,no edge
+live,daily,swing,time_cycle,Swing Gann (swing_screener.py),820,733,ret_5d,49.9,-0.197,0.0,-0.262,-1.09,3.469,-3.651,-0.018,-0.068,-0.197,-0.148,0.669,694,13.3,-0.024,0.95,570,23.5,-0.006,0.99,77.4,13,-0.023,no edge
+live,daily,price_time,pt_reversal,Price = Time square (pricetime.py),37,34,ret_5d,47.1,-0.331,-0.175,2.219,-0.44,3.665,-3.472,0.242,-0.32,-0.331,0.336,0.614,31,9.7,-0.048,0.9,0,,,,,0,-0.024,no edge
+live,daily,fib_1d,sell_pt,Swing Fib Angle 1D (signal_engine.py),11,10,ret_5d,40.0,-0.641,-0.696,0.574,-0.59,2.508,-3.702,0.017,-0.443,-0.641,-0.282,-0.976,9,0.0,-0.111,0.8,0,,,,,0,-0.026,too few (9/20)
+live,daily,fib_1d,buy_pt,Swing Fib Angle 1D (signal_engine.py),11,7,ret_5d,57.1,1.383,0.206,-1.245,1.02,2.699,-3.098,-0.685,-0.738,1.383,2.367,4.37,9,22.2,-0.156,0.75,0,,,,,0,-0.036,too few (9/20)
+live,daily,gann_fan_1d,sell,Gann Fan 1D (gann_fan_engine.py),336,307,ret_5d,49.5,-0.613,-0.047,0.618,-2.57,2.645,-3.406,-0.291,-0.398,-0.613,-1.31,-2.328,283,10.6,-0.044,0.92,0,,,,,0,-0.04,no edge
+live,daily,gann_fan_1d,sell_confirmed,Gann Fan 1D (gann_fan_engine.py),186,166,ret_5d,48.8,-1.026,-0.084,0.419,-2.84,2.488,-3.631,-0.311,-0.542,-1.026,-1.611,-2.93,154,9.1,-0.064,0.88,0,,,,,0,-0.054,no edge
+live,daily,swing,pullback,Swing Gann (swing_screener.py),835,757,ret_5d,49.3,-0.509,-0.028,0.127,-2.69,3.411,-3.834,0.009,-0.361,-0.509,-0.832,-1.219,708,11.3,-0.1,0.81,734,19.3,-0.038,0.91,100.0,2,-0.096,no edge
+live,daily,fib_1d,sell,Swing Fib Angle 1D (signal_engine.py),79,69,ret_5d,44.9,-0.64,-0.621,-0.395,-1.67,2.367,-3.403,-0.702,-0.602,-0.64,-1.53,-2.708,63,1.6,-0.394,0.33,0,,,,,0,-0.267,no edge
+live,intraday,intraday,arming,Intraday movers (intraday_screener.py),117,117,ret_eod,56.4,0.055,0.142,-0.039,0.34,0.963,-0.881,,,,,,117,23.9,0.183,1.36,102,33.3,0.143,1.48,87.2,0,0.146,weak edge
+live,intraday,intraday,actionable,Intraday movers (intraday_screener.py),7,7,ret_eod,57.1,0.304,0.538,0.122,0.86,0.98,-0.654,,,,,,7,28.6,0.596,3.07,7,28.6,0.191,1.78,100.0,0,0.113,too few (7/20)
+live,intraday,momentum,actionable,Momentum (Momentum_scanner.py),1155,1155,ret_eod,50.7,0.108,0.052,0.019,2.48,1.09,-0.995,,,,,,1155,26.4,0.04,1.07,1147,22.7,0.058,1.24,100.0,8,0.039,weak edge
+live,intraday,momentum,arming,Momentum (Momentum_scanner.py),1814,1814,ret_eod,49.7,-0.013,0.0,-0.015,-0.41,0.878,-0.894,,,,,,1814,21.4,0.012,1.02,1126,9.1,0.048,1.16,62.1,0,0.012,weak edge
+replay,daily,ath,half_ath_below,ATH / 50%-of-ATH (screener.py),64,64,ret_5d,53.1,0.533,0.485,0.343,0.7,4.078,-3.517,-0.036,0.945,0.533,1.667,3.646,64,26.6,0.185,1.37,0,,,,,0,0.126,weak edge
+replay,daily,swing,tradeable,Swing Gann (swing_screener.py),239,239,ret_5d,52.3,0.311,0.172,0.291,1.23,3.137,-2.714,0.024,0.07,0.311,0.948,0.855,239,18.0,0.133,1.29,192,25.0,0.102,1.21,80.7,1,0.118,weak edge
+replay,daily,swing,breakouts,Swing Gann (swing_screener.py),172,172,ret_5d,57.0,0.436,0.67,0.458,1.34,3.689,-3.145,0.181,0.425,0.436,0.003,0.198,172,19.8,0.103,1.21,172,29.7,0.081,1.19,100.0,0,0.088,weak edge
+replay,daily,price_time,pt_continuation,Price = Time square (pricetime.py),71,71,ret_5d,52.1,0.269,0.066,-0.104,0.56,3.575,-2.854,-0.275,0.37,0.269,0.058,-0.976,71,11.3,0.118,1.3,0,,,,,0,0.083,weak edge
+replay,daily,ath,half_ath_above,ATH / 50%-of-ATH (screener.py),76,76,ret_5d,55.3,1.929,0.98,1.721,2.78,5.388,-3.047,0.274,1.771,1.929,1.46,3.269,76,23.7,0.113,1.21,0,,,,,0,0.081,EDGE
+replay,daily,swing,tradeable_time,Swing Gann (swing_screener.py),166,166,ret_5d,49.4,0.143,-0.021,0.091,0.45,3.134,-2.893,-0.063,-0.099,0.143,0.84,0.567,166,16.9,0.081,1.16,134,25.4,0.117,1.25,81.2,1,0.069,weak edge
+replay,daily,fib_1d,buy_pt,Swing Fib Angle 1D (signal_engine.py),16,16,ret_5d,50.0,0.463,-0.208,0.48,0.41,3.633,-2.66,0.027,0.682,0.463,0.478,2.193,16,12.5,0.098,1.25,0,,,,,0,0.034,too few (16/20)
+replay,daily,ath,ath_90d,ATH / 50%-of-ATH (screener.py),1921,1921,ret_5d,52.9,0.3,0.224,0.181,2.97,3.337,-3.115,-0.111,0.261,0.3,0.593,1.788,1921,15.5,0.023,1.05,0,,,,,0,0.023,weak edge
+replay,daily,price_time,pt_reversal,Price = Time square (pricetime.py),71,71,ret_5d,47.9,-0.269,-0.066,0.104,-0.56,2.854,-3.575,0.275,-0.37,-0.269,-0.058,0.976,71,14.1,0.015,1.03,0,,,,,0,0.011,weak edge
+replay,daily,swing,coiled,Swing Gann (swing_screener.py),1430,1430,ret_5d,49.0,-0.022,-0.073,0.01,-0.21,2.997,-2.946,0.098,-0.005,-0.022,0.06,0.33,1430,13.4,0.0,1.0,576,20.5,-0.071,0.83,40.5,7,0.0,no edge
+replay,daily,fib_1d,sell_pt,Swing Fib Angle 1D (signal_engine.py),40,40,ret_5d,50.0,0.24,0.052,0.125,0.44,3.054,-2.763,0.085,-0.161,0.24,-0.049,-0.953,40,12.5,-0.017,0.96,0,,,,,0,-0.01,no edge
+replay,daily,swing,pullback,Swing Gann (swing_screener.py),1376,1376,ret_5d,51.2,0.132,0.089,0.129,1.15,3.213,-3.165,0.033,-0.119,0.132,0.142,0.005,1376,15.0,-0.024,0.95,1371,19.8,0.03,1.09,100.0,5,-0.023,no edge
+replay,daily,swing,time_cycle,Swing Gann (swing_screener.py),2640,2640,ret_5d,48.8,-0.077,-0.072,-0.004,-0.97,3.034,-3.166,-0.028,-0.094,-0.077,0.06,0.118,2640,15.5,-0.026,0.95,2112,24.2,-0.01,0.98,80.9,29,-0.026,no edge
+replay,daily,gann_fan_1d,buy,Gann Fan 1D (gann_fan_engine.py),875,875,ret_5d,48.8,0.034,-0.053,-0.009,0.26,2.845,-2.91,-0.127,-0.041,0.034,0.243,0.879,875,16.6,-0.034,0.94,0,,,,,0,-0.033,no edge
+replay,daily,gann_fan_1d,sell_confirmed,Gann Fan 1D (gann_fan_engine.py),282,282,ret_5d,46.5,-0.466,-0.302,-0.352,-2.22,2.392,-2.965,-0.108,-0.36,-0.466,-0.216,-0.492,282,12.8,-0.053,0.9,0,,,,,0,-0.048,no edge
+replay,daily,gann_fan_1d,sell,Gann Fan 1D (gann_fan_engine.py),605,605,ret_5d,52.7,0.199,0.197,0.144,1.26,2.944,-2.874,0.055,-0.062,0.199,-0.019,-0.331,605,13.4,-0.051,0.9,0,,,,,0,-0.049,no edge
+replay,daily,gann_fan_1d,buy_confirmed,Gann Fan 1D (gann_fan_engine.py),448,448,ret_5d,46.2,-0.093,-0.286,0.001,-0.56,2.702,-2.835,-0.071,-0.188,-0.093,-0.038,0.183,448,17.6,-0.071,0.88,0,,,,,0,-0.067,no edge
+replay,daily,price_time,pt_reversal_confirmed,Price = Time square (pricetime.py),14,14,ret_5d,57.1,-0.408,0.159,-0.22,-0.72,1.512,-3.338,-0.654,-0.86,-0.408,-1.392,0.509,14,0.0,-0.257,0.42,0,,,,,0,-0.082,too few (14/20)
+replay,daily,fib_1d,buy,Swing Fib Angle 1D (signal_engine.py),112,112,ret_5d,46.4,-0.34,-0.98,-0.383,-0.76,3.183,-3.504,-0.411,0.08,-0.34,-0.394,0.258,112,14.3,-0.116,0.79,0,,,,,0,-0.091,no edge
+replay,daily,fib_1d,sell,Swing Fib Angle 1D (signal_engine.py),318,318,ret_5d,46.2,0.046,-0.245,-0.116,0.23,3.337,-3.208,0.031,0.161,0.046,-0.689,-1.786,318,12.3,-0.113,0.79,0,,,,,0,-0.103,no edge
